@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { PlusCircle, History, LayoutDashboard, Sun, Moon } from 'lucide-react'
+import { PlusCircle, History, LayoutDashboard, Ruler, Sun, Moon } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import Button from '../ui/Button'
 import logo from '../../assets/logo.png'
@@ -76,6 +76,17 @@ const Navbar = () => {
               </Button>
             </Link>
             
+            <Link to="/dimensi">
+              <Button
+                variant={location.pathname.startsWith('/dimensi') ? 'default' : 'ghost'}
+                size="sm"
+                className={location.pathname.startsWith('/dimensi') ? 'bg-gradient-to-r from-red-600 to-red-800 hover:opacity-90' : ''}
+              >
+                <Ruler size={18} />
+                <span className="hidden sm:inline ml-2">Dimensi</span>
+              </Button>
+            </Link>
+
             {/* Theme Toggle */}
             <div className="ml-2 border-l border-border pl-2">
               <button

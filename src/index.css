@@ -220,3 +220,32 @@
 .animate-pulse-glow {
   animation: pulse-glow 2s infinite;
 }
+
+/* ---------- Cetak lembar CKS Dimensi Ladle ---------- */
+/* Form ini 15 kolom, jadi harus landscape. Margin 8mm meniru form aslinya. */
+@page {
+  size: A4 landscape;
+  margin: 8mm;
+}
+
+@media print {
+  /* Browser membuang warna latar saat mencetak. Tanpa ini, blok warna dan
+     baris kuning Judgement/Keterangan hilang semua. */
+  #lembar-cetak,
+  #lembar-cetak * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Body punya gradient (light & dark) yang ikut tercetak - dipaksa putih. */
+  html,
+  body {
+    background: #fff !important;
+    background-attachment: initial !important;
+  }
+
+  /* Lembar harus utuh dalam satu halaman, tidak terpotong di tengah tabel. */
+  #lembar-cetak table {
+    page-break-inside: avoid;
+  }
+}

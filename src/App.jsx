@@ -4,6 +4,9 @@ import Dashboard from './pages/Dashboard'
 import InputPage from './pages/InputPage'
 import HistoryPage from './pages/HistoryPage'
 import GlobalHistoryPage from './pages/GlobalHistoryPage'
+import DimensiListPage from './pages/DimensiListPage'
+import DimensiSessionPage from './pages/DimensiSessionPage'
+import DimensiPrintPage from './pages/DimensiPrintPage'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -14,6 +17,9 @@ function App() {
         <Route path="input" element={<InputPage />} />
         <Route path="history" element={<GlobalHistoryPage />} />
         <Route path="history/:ladleId" element={<HistoryPage />} />
+        <Route path="dimensi" element={<DimensiListPage />} />
+        <Route path="dimensi/:sessionId" element={<DimensiSessionPage />} />
+        <Route path="dimensi/:sessionId/cetak" element={<DimensiPrintPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
